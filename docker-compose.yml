@@ -38,15 +38,15 @@ services:
     security_opt:
       - label:disable
     environment:
-      - POSTGRES_DB=${SPIDERFOOT_DB:-spiderfoot}
-      - POSTGRES_USER=${SPIDERFOOT_DB_USER:-spiderfoot}
+      - POSTGRES_DB=${SPIDERFOOT_DB}
+      - POSTGRES_USER=${SPIDERFOOT_DB_USER}
       - POSTGRES_PASSWORD=${SPIDERFOOT_DB_PASSWORD}
     volumes:
       - number_two_scope_postgres_data:/var/lib/postgresql/data
     networks:
       - number_two_scope_internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${SPIDERFOOT_DB_USER:-spiderfoot} -d ${SPIDERFOOT_DB:-spiderfoot}"]
+      test: ["CMD-SHELL", "pg_isready -U ${SPIDERFOOT_DB_USER} -d ${SPIDERFOOT_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -95,9 +95,9 @@ services:
       # and db_core.py; SPIDERFOOT_DB (legacy name) is read directly by
       # spiderfoot/webui/routes.py, which defaults to 'spiderfoot_db' if unset
       # -- a mismatch against this Postgres's actual database name otherwise.
-      - SPIDERFOOT_DB_NAME=${SPIDERFOOT_DB:-spiderfoot}
-      - SPIDERFOOT_DB=${SPIDERFOOT_DB:-spiderfoot}
-      - SPIDERFOOT_DB_USER=${SPIDERFOOT_DB_USER:-spiderfoot}
+      - SPIDERFOOT_DB_NAME=${SPIDERFOOT_DB}
+      - SPIDERFOOT_DB=${SPIDERFOOT_DB}
+      - SPIDERFOOT_DB_USER=${SPIDERFOOT_DB_USER}
       - SPIDERFOOT_DB_PASSWORD=${SPIDERFOOT_DB_PASSWORD}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
